@@ -1,8 +1,11 @@
 # SPC-based Process Capability Analysis for Manufacturing Data
 
-This project simulates a manufacturing quality dataset and applies Statistical Process Control (SPC) and process capability analysis to evaluate whether a production process is stable and capable of meeting engineering specifications.
+This project simulates a manufacturing quality dataset and applies Statistical Process Control
+(SPC) and process capability analysis to evaluate whether a production process is stable and
+capable of meeting engineering specifications.
 
-It is structured as a portfolio-ready analytics project: reproducible data generation, modular Python source code, chart outputs, and an executive-style quality report.
+It is structured as a portfolio-ready analytics project with reproducible data generation,
+modular Python source code, chart outputs, and an executive-style quality report.
 
 ## Results Preview
 
@@ -32,14 +35,19 @@ It is structured as a portfolio-ready analytics project: reproducible data gener
 
 ## Manufacturing Insights
 
-- The process achieved Cp = 1.12 and Cpk = 1.04, suggesting that the process variation is close to acceptable but the process is not well-centered.
-- Mean-shift signals appeared in the later production period, which may indicate equipment wear, tool drift, or setup change.
-- Scratch, Dimension and Surface defects accounted for the majority of observed defects, so improvement work should start from surface handling and dimensional control.
-- Machine-level comparison should be used to identify whether one machine contributes disproportionately to yield loss or dimensional shift.
+- The process achieved Cp = 1.12 and Cpk = 1.04, suggesting that the process variation is
+  close to acceptable but the process is not well-centered.
+- Mean-shift signals appeared in the later production period, which may indicate equipment
+  wear, tool drift, or setup change.
+- Scratch, Dimension and Surface defects accounted for the majority of observed defects,
+  so improvement work should start from surface handling and dimensional control.
+- Machine-level comparison should be used to identify whether one machine contributes
+  disproportionately to yield loss or dimensional shift.
 
 ## Project Highlights
 
-- Simulates 5,000 manufacturing observations with batch, machine, operator, process settings, dimension measurements, defect types, and yield rate.
+- Simulates 5,000 manufacturing observations with batch, machine, operator, process settings,
+  dimension measurements, defect types, and yield rate.
 - Calculates process capability metrics using:
 
 ```text
@@ -99,11 +107,14 @@ Run the full pipeline:
 python -m src.main
 ```
 
-The pipeline writes generated data to `data/manufacturing_quality_data.csv`, chart files to `reports/figures/`, and the final report to `reports/quality_report.md`.
+The pipeline writes generated data to `data/manufacturing_quality_data.csv`, chart files to
+`reports/figures/`, and the final report to `reports/quality_report.md`.
 
 ## Method Notes
 
-For simplicity, this project estimates X-bar control limits using the empirical standard deviation of daily subgroup means. A future improvement is to implement classical X-bar/R control limits using A2, D3 and D4 constants.
+For simplicity, this project estimates X-bar control limits using the empirical standard
+deviation of daily subgroup means. A future improvement is to implement classical X-bar/R
+control limits using A2, D3 and D4 constants.
 
 Run tests:
 
@@ -113,4 +124,7 @@ pytest
 
 ## Resume Bullet Example
 
-Built a Python-based SPC and process capability analytics project for simulated manufacturing data, generating 5,000 production records, calculating Cp/Cpk, detecting control-limit violations and process shifts, and producing automated quality charts and an executive quality report.
+Built a Python-based SPC and process capability analytics project for simulated manufacturing
+data, generating 5,000 production records, calculating Cp/Cpk, detecting control-limit
+violations and process shifts, and producing automated quality charts and an executive
+quality report.

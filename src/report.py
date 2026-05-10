@@ -3,6 +3,27 @@ from __future__ import annotations
 import json
 
 
+def render_markdown(lines: list[str]) -> str:
+    rendered: list[str] = []
+
+    for line in lines:
+        if line.startswith("#") and rendered and rendered[-1] != "":
+            rendered.append("")
+
+        rendered.append(line)
+
+        if line.startswith("#"):
+            rendered.append("")
+
+    cleaned: list[str] = []
+    for line in rendered:
+        if line == "" and cleaned and cleaned[-1] == "":
+            continue
+        cleaned.append(line)
+
+    return "\n".join(cleaned).strip() + "\n"
+
+
 def build_quality_report(metrics: dict, output_path) -> None:
     capability = metrics["capability"]
     signals = metrics["spc_signals"]
@@ -66,6 +87,7 @@ def build_quality_report(metrics: dict, output_path) -> None:
         lines.extend(
             [
                 f"Machine {lowest_cpk_machine['machine_id']} showed a higher dimensional offset and lower Cpk ({lowest_cpk_machine['cpk']:.2f}), which suggests that fixture calibration, tool wear, or machine-specific setup variation should be investigated first.",
+                "",
                 f"Machine {highest_defect_machine['machine_id']} produced the highest defect count ({highest_defect_machine['defect_count']} defects), making it a good starting point for root-cause analysis.",
                 "",
             ]
@@ -129,7 +151,7 @@ def build_quality_report(metrics: dict, output_path) -> None:
         ]
     )
 
-    output_path.write_text("\n".join(lines), encoding="utf-8")
+    output_path.write_text(render_markdown(lines), encoding="utf-8")
 
 
 def save_metrics(metrics: dict, output_path) -> None:
