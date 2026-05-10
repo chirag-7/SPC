@@ -4,6 +4,39 @@ This project simulates a manufacturing quality dataset and applies Statistical P
 
 It is structured as a portfolio-ready analytics project: reproducible data generation, modular Python source code, chart outputs, and an executive-style quality report.
 
+## Results Preview
+
+### X-bar Control Chart
+
+![X-bar Control Chart](reports/figures/control_chart.svg)
+
+### Process Capability Analysis
+
+![Cpk Analysis](reports/figures/cpk_analysis.svg)
+
+### Yield Trend
+
+![Yield Trend](reports/figures/yield_trend.svg)
+
+### Defect Pareto Chart
+
+![Defect Pareto](reports/figures/defect_pareto.svg)
+
+### Machine-Level Analysis
+
+![Cpk by Machine](reports/figures/machine_cpk.svg)
+
+![Yield by Machine](reports/figures/machine_yield.svg)
+
+![Defects by Machine](reports/figures/machine_defects.svg)
+
+## Manufacturing Insights
+
+- The process achieved Cp = 1.12 and Cpk = 1.04, suggesting that the process variation is close to acceptable but the process is not well-centered.
+- Mean-shift signals appeared in the later production period, which may indicate equipment wear, tool drift, or setup change.
+- Scratch, Dimension and Surface defects accounted for the majority of observed defects, so improvement work should start from surface handling and dimensional control.
+- Machine-level comparison should be used to identify whether one machine contributes disproportionately to yield loss or dimensional shift.
+
 ## Project Highlights
 
 - Simulates 5,000 manufacturing observations with batch, machine, operator, process settings, dimension measurements, defect types, and yield rate.
@@ -20,6 +53,7 @@ Cpk = min((USL - mean) / (3 * sigma), (mean - LSL) / (3 * sigma))
   - Cpk capability analysis chart
   - Yield trend chart
   - Defect Pareto chart
+- Adds machine-level analysis for Cpk, yield rate, and defect count.
 - Generates an English `quality_report.md` suitable for GitHub and resume discussion.
 
 ## Repository Structure
@@ -35,6 +69,9 @@ Cpk = min((USL - mean) / (3 * sigma), (mean - LSL) / (3 * sigma))
 |       +-- cpk_analysis.svg
 |       +-- yield_trend.svg
 |       +-- defect_pareto.svg
+|       +-- machine_cpk.svg
+|       +-- machine_yield.svg
+|       +-- machine_defects.svg
 +-- src/
 |   +-- config.py
 |   +-- data_simulation.py
@@ -63,6 +100,10 @@ python -m src.main
 ```
 
 The pipeline writes generated data to `data/manufacturing_quality_data.csv`, chart files to `reports/figures/`, and the final report to `reports/quality_report.md`.
+
+## Method Notes
+
+For simplicity, this project estimates X-bar control limits using the empirical standard deviation of daily subgroup means. A future improvement is to implement classical X-bar/R control limits using A2, D3 and D4 constants.
 
 Run tests:
 

@@ -66,6 +66,36 @@ def yield_trend(df: pd.DataFrame) -> pd.DataFrame:
     return df.groupby("date", as_index=False).agg(yield_rate=("yield_rate", "mean")).sort_values("date")
 
 
+def machine_summary(df: pd.DataFrame, lsl: float, usl: float) -> pd.DataFrame:
+    rows = []
+    for machine_id, group in df.groupby("machine_id"):
+        metrics = capability_metrics(group["dimension"], lsl, usl)
+        rows.append(
+            {
+                "machine_id": machine_id,
+                "mean_dimension": metrics["mean"],
+                "sigma": metrics["sigma"],
+                "cp": metrics["cp"],
+                "cpk": metrics["cpk"],
+                "yield_rate": group["yield_rate"].mean(),
+                "defect_count": int((group["defect_type"] != "None").sum()),
+                "record_count": int(len(group)),
+            }
+        )
+    return pd.DataFrame(rows).sort_values("machine_id").reset_index(drop=True)
+
+
+def operator_summary(df: pd.DataFrame) -> pd.DataFrame:
+    summary = (
+        df.assign(is_defect=df["defect_type"] != "None")
+        .groupby("operator")
+        .agg(record_count=("batch_id", "size"), defect_count=("is_defect", "sum"), yield_rate=("yield_rate", "mean"))
+        .reset_index()
+    )
+    summary["defect_rate"] = summary["defect_count"] / summary["record_count"]
+    return summary.sort_values("defect_rate", ascending=False).reset_index(drop=True)
+
+
 def summarize_signals(control_df: pd.DataFrame) -> dict[str, int]:
     return {
         "out_of_control_points": int(control_df["out_of_control"].sum()),

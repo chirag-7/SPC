@@ -7,6 +7,10 @@ def build_quality_report(metrics: dict, output_path) -> None:
     capability = metrics["capability"]
     signals = metrics["spc_signals"]
     top_defects = metrics["top_defects"]
+    machine_rows = metrics.get("machine_summary", [])
+    operator_rows = metrics.get("operator_summary", [])
+    lowest_cpk_machine = min(machine_rows, key=lambda row: row["cpk"]) if machine_rows else None
+    highest_defect_machine = max(machine_rows, key=lambda row: row["defect_count"]) if machine_rows else None
 
     lines = [
         "# Manufacturing Quality Report",
@@ -16,6 +20,13 @@ def build_quality_report(metrics: dict, output_path) -> None:
         f"The simulated process produced {metrics['record_count']:,} observations across {metrics['date_count']} production days. "
         f"The process mean was {capability['mean']:.4f} with an estimated sigma of {capability['sigma']:.4f}. "
         f"Cp was {capability['cp']:.2f} and Cpk was {capability['cpk']:.2f}, indicating a process that is close to capable but still affected by centering and drift risk.",
+        "",
+        "## Manufacturing Insights",
+        "",
+        f"- The process achieved Cp = {capability['cp']:.2f} and Cpk = {capability['cpk']:.2f}, suggesting that the process variation is close to acceptable but the process is not perfectly centered.",
+        "- Mean-shift signals appeared in the later production period, which may indicate equipment wear, tool drift, or setup change.",
+        "- Scratch, Dimension and Surface defects accounted for the majority of observed defects, so improvement work should start from surface handling and dimensional control.",
+        "- Machine-level comparison should be used to identify whether one machine contributes disproportionately to yield loss or dimensional shift.",
         "",
         "## Capability Metrics",
         "",
@@ -46,6 +57,48 @@ def build_quality_report(metrics: dict, output_path) -> None:
     lines.extend(
         [
             "",
+            "## Machine-Level Analysis",
+            "",
+        ]
+    )
+
+    if lowest_cpk_machine and highest_defect_machine:
+        lines.extend(
+            [
+                f"Machine {lowest_cpk_machine['machine_id']} showed the lowest Cpk ({lowest_cpk_machine['cpk']:.2f}), which may require fixture calibration or tool wear inspection.",
+                f"Machine {highest_defect_machine['machine_id']} produced the highest defect count ({highest_defect_machine['defect_count']} defects), making it a good starting point for root-cause analysis.",
+                "",
+            ]
+        )
+
+    lines.extend(
+        [
+            "| Machine | Mean Dimension | Cp | Cpk | Yield Rate | Defect Count |",
+            "|---|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for row in machine_rows:
+        lines.append(
+            f"| {row['machine_id']} | {row['mean_dimension']:.4f} | {row['cp']:.2f} | {row['cpk']:.2f} | {row['yield_rate'] * 100:.2f}% | {row['defect_count']} |"
+        )
+
+    lines.extend(
+        [
+            "",
+            "## Operator-Level Defect Rate",
+            "",
+            "| Operator | Records | Defect Count | Defect Rate | Yield Rate |",
+            "|---|---:|---:|---:|---:|",
+        ]
+    )
+    for row in operator_rows:
+        lines.append(
+            f"| {row['operator']} | {row['record_count']} | {row['defect_count']} | {row['defect_rate'] * 100:.2f}% | {row['yield_rate'] * 100:.2f}% |"
+        )
+
+    lines.extend(
+        [
+            "",
             "## Visual Analysis",
             "",
             "![Control chart](figures/control_chart.svg)",
@@ -55,6 +108,16 @@ def build_quality_report(metrics: dict, output_path) -> None:
             "![Yield trend](figures/yield_trend.svg)",
             "",
             "![Defect Pareto](figures/defect_pareto.svg)",
+            "",
+            "![Cpk by machine](figures/machine_cpk.svg)",
+            "",
+            "![Yield by machine](figures/machine_yield.svg)",
+            "",
+            "![Defects by machine](figures/machine_defects.svg)",
+            "",
+            "## Method Notes",
+            "",
+            "For simplicity, this project estimates X-bar control limits using the empirical standard deviation of daily subgroup means. A future improvement is to implement classical X-bar/R control limits using A2, D3 and D4 constants.",
             "",
             "## Recommendations",
             "",

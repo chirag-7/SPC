@@ -79,3 +79,48 @@ def save_defect_pareto(pareto_df: pd.DataFrame, output_path) -> None:
     fig.tight_layout()
     fig.savefig(output_path, dpi=160)
     plt.close(fig)
+
+
+def save_machine_cpk_chart(machine_df: pd.DataFrame, output_path) -> None:
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    colors = ["#16a34a" if value >= 1.33 else "#f59e0b" if value >= 1.0 else "#dc2626" for value in machine_df["cpk"]]
+    ax.bar(machine_df["machine_id"], machine_df["cpk"], color=colors, edgecolor="#111827")
+    ax.axhline(1.33, color="#16a34a", linestyle="--", linewidth=1.2, label="Preferred Cpk target")
+    ax.axhline(1.00, color="#dc2626", linestyle="--", linewidth=1.2, label="Minimum capability")
+    ax.set_title("Cpk by Machine")
+    ax.set_xlabel("Machine")
+    ax.set_ylabel("Cpk")
+    ax.set_ylim(0, max(1.5, machine_df["cpk"].max() + 0.2))
+    ax.grid(axis="y", alpha=0.22)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=160)
+    plt.close(fig)
+
+
+def save_machine_yield_chart(machine_df: pd.DataFrame, output_path) -> None:
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    ax.bar(machine_df["machine_id"], machine_df["yield_rate"] * 100, color="#0f766e", edgecolor="#111827")
+    ax.axhline(97.0, color="#dc2626", linestyle="--", linewidth=1.2, label="97% target")
+    ax.set_title("Yield Rate by Machine")
+    ax.set_xlabel("Machine")
+    ax.set_ylabel("Yield rate (%)")
+    ax.set_ylim(90, 100)
+    ax.grid(axis="y", alpha=0.22)
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=160)
+    plt.close(fig)
+
+
+def save_machine_defect_chart(machine_df: pd.DataFrame, output_path) -> None:
+    sorted_df = machine_df.sort_values("defect_count", ascending=False)
+    fig, ax = plt.subplots(figsize=(8.5, 5))
+    ax.bar(sorted_df["machine_id"], sorted_df["defect_count"], color="#7c3aed", edgecolor="#111827")
+    ax.set_title("Defect Count by Machine")
+    ax.set_xlabel("Machine")
+    ax.set_ylabel("Defect count")
+    ax.grid(axis="y", alpha=0.22)
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=160)
+    plt.close(fig)

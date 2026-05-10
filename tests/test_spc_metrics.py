@@ -1,6 +1,6 @@
 import pandas as pd
 
-from src.spc import capability_metrics, detect_mean_shift, detect_sustained_trends
+from src.spc import capability_metrics, detect_mean_shift, detect_sustained_trends, machine_summary
 
 
 def test_capability_metrics_uses_cp_cpk_formulas():
@@ -27,3 +27,20 @@ def test_mean_shift_detection_flags_run_above_center():
     signals = detect_mean_shift(values, center_line=10, run_length=8)
 
     assert signals.iloc[-1]
+
+
+def test_machine_summary_returns_capability_and_quality_metrics():
+    df = pd.DataFrame(
+        {
+            "machine_id": ["M1", "M1", "M2", "M2"],
+            "dimension": [49.9, 50.1, 49.8, 50.2],
+            "yield_rate": [0.98, 0.97, 0.96, 0.95],
+            "defect_type": ["None", "Scratch", "None", "Surface"],
+        }
+    )
+
+    summary = machine_summary(df, lsl=49.5, usl=50.5)
+
+    assert set(summary["machine_id"]) == {"M1", "M2"}
+    assert set(summary["defect_count"]) == {1}
+    assert {"cp", "cpk", "yield_rate"}.issubset(summary.columns)
