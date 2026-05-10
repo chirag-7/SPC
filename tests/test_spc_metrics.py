@@ -1,6 +1,6 @@
 import pandas as pd
 
-from src.spc import capability_metrics, detect_mean_shift, detect_sustained_trends, machine_summary
+from src.spc import capability_metrics, detect_mean_shift, detect_sustained_trends, machine_level_summary
 
 
 def test_capability_metrics_uses_cp_cpk_formulas():
@@ -39,7 +39,7 @@ def test_machine_summary_returns_capability_and_quality_metrics():
         }
     )
 
-    summary = machine_summary(df, lsl=49.5, usl=50.5)
+    summary = machine_level_summary(df, lsl=49.5, usl=50.5)
 
     assert set(summary["machine_id"]) == {"M1", "M2"}
     assert set(summary["defect_count"]) == {1}

@@ -38,9 +38,9 @@ The simulated process produced 5,000 observations across 100 production days. Th
 | Contamination | 90 | 90.6% |
 | Assembly | 64 | 100.0% |
 
-## Machine-Level Analysis
+## Machine-Level Root Cause Analysis
 
-Machine M4 showed the lowest Cpk (0.96), which may require fixture calibration or tool wear inspection.
+Machine M4 showed a higher dimensional offset and lower Cpk (0.96), which suggests that fixture calibration, tool wear, or machine-specific setup variation should be investigated first.
 Machine M3 produced the highest defect count (190 defects), making it a good starting point for root-cause analysis.
 
 | Machine | Mean Dimension | Cp | Cpk | Yield Rate | Defect Count |

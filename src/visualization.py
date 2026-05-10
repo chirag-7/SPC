@@ -113,7 +113,7 @@ def save_machine_yield_chart(machine_df: pd.DataFrame, output_path) -> None:
     plt.close(fig)
 
 
-def save_machine_defect_chart(machine_df: pd.DataFrame, output_path) -> None:
+def save_machine_defects_chart(machine_df: pd.DataFrame, output_path) -> None:
     sorted_df = machine_df.sort_values("defect_count", ascending=False)
     fig, ax = plt.subplots(figsize=(8.5, 5))
     ax.bar(sorted_df["machine_id"], sorted_df["defect_count"], color="#7c3aed", edgecolor="#111827")
@@ -124,3 +124,7 @@ def save_machine_defect_chart(machine_df: pd.DataFrame, output_path) -> None:
     fig.tight_layout()
     fig.savefig(output_path, dpi=160)
     plt.close(fig)
+
+
+def save_machine_defect_chart(machine_df: pd.DataFrame, output_path) -> None:
+    save_machine_defects_chart(machine_df, output_path)

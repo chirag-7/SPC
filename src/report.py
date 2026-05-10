@@ -57,7 +57,7 @@ def build_quality_report(metrics: dict, output_path) -> None:
     lines.extend(
         [
             "",
-            "## Machine-Level Analysis",
+            "## Machine-Level Root Cause Analysis",
             "",
         ]
     )
@@ -65,7 +65,7 @@ def build_quality_report(metrics: dict, output_path) -> None:
     if lowest_cpk_machine and highest_defect_machine:
         lines.extend(
             [
-                f"Machine {lowest_cpk_machine['machine_id']} showed the lowest Cpk ({lowest_cpk_machine['cpk']:.2f}), which may require fixture calibration or tool wear inspection.",
+                f"Machine {lowest_cpk_machine['machine_id']} showed a higher dimensional offset and lower Cpk ({lowest_cpk_machine['cpk']:.2f}), which suggests that fixture calibration, tool wear, or machine-specific setup variation should be investigated first.",
                 f"Machine {highest_defect_machine['machine_id']} produced the highest defect count ({highest_defect_machine['defect_count']} defects), making it a good starting point for root-cause analysis.",
                 "",
             ]

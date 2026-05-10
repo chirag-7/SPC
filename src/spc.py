@@ -66,7 +66,7 @@ def yield_trend(df: pd.DataFrame) -> pd.DataFrame:
     return df.groupby("date", as_index=False).agg(yield_rate=("yield_rate", "mean")).sort_values("date")
 
 
-def machine_summary(df: pd.DataFrame, lsl: float, usl: float) -> pd.DataFrame:
+def machine_level_summary(df: pd.DataFrame, lsl: float, usl: float) -> pd.DataFrame:
     rows = []
     for machine_id, group in df.groupby("machine_id"):
         metrics = capability_metrics(group["dimension"], lsl, usl)
@@ -83,6 +83,10 @@ def machine_summary(df: pd.DataFrame, lsl: float, usl: float) -> pd.DataFrame:
             }
         )
     return pd.DataFrame(rows).sort_values("machine_id").reset_index(drop=True)
+
+
+def machine_summary(df: pd.DataFrame, lsl: float, usl: float) -> pd.DataFrame:
+    return machine_level_summary(df, lsl, usl)
 
 
 def operator_summary(df: pd.DataFrame) -> pd.DataFrame:
