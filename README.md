@@ -7,6 +7,10 @@ capable of meeting engineering specifications.
 It is structured as a portfolio-ready analytics project with reproducible data generation,
 modular Python source code, chart outputs, and an executive-style quality report.
 
+## Apple MDE Relevance
+
+Apple MDE work often requires deciding whether a process is stable, capable, and ready for ramp or corrective action. This project uses SPC charts, Cp/Cpk, yield trends, defect Pareto analysis, and machine-level comparisons to surface tool drift, process centering issues, and likely improvement priorities.
+
 ## Results Preview
 
 ### X-bar Control Chart
